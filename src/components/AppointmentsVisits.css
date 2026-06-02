@@ -355,25 +355,27 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 36px;
+  height: 38px;
   font-size: 13px;
-  font-weight: 500;
-  color: var(--text-primary);
-  border-radius: 50%;
+  font-weight: 600;
+  color: #334155;
+  border-radius: 8px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
 }
 
 .calendar-days span:not(.empty-day):hover {
   background-color: #f1f5f9;
-  color: var(--primary-color);
+  color: #312e81;
+  transform: scale(1.05);
 }
 
 .calendar-days span.active-day {
-  background-color: var(--primary-color);
-  color: white;
+  border: 1.5px solid #312e81;
+  background-color: white;
+  color: #312e81;
   font-weight: 700;
-  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.4);
 }
 
 .calendar-days span.has-event {
@@ -384,10 +386,11 @@
   content: '';
   position: absolute;
   bottom: 4px;
-  width: 4px;
-  height: 4px;
-  background-color: var(--primary-color);
+  width: 5px;
+  height: 5px;
+  background-color: #4f46e5;
   border-radius: 50%;
+  box-shadow: 0 0 4px #4f46e5;
 }
 
 .text-gray {
@@ -430,4 +433,229 @@
 .upcoming-summary strong {
   color: var(--text-primary);
   margin-right: 4px;
+}
+
+/* Modal and Uploader styling */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 500px;
+  padding: 28px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modal-header h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.modal-close-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.modal-close-btn:hover {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.form-group {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.form-input {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: #0f172a;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-input:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.time-input-container {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-time-autofill {
+  background-color: #e0e7ff;
+  color: #4338ca;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-time-autofill:hover {
+  background-color: #c7d2fe;
+}
+
+.uploader-cards-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.uploader-card {
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  background-color: #f8fafc;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 120px;
+}
+
+.uploader-card:hover {
+  border-color: #4f46e5;
+  background-color: #f5f3ff;
+}
+
+.uploader-card span {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.uploader-card input[type="file"] {
+  display: none;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.btn-modal-cancel {
+  background-color: #f1f5f9;
+  color: #475569;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-modal-cancel:hover {
+  background-color: #e2e8f0;
+}
+
+.btn-modal-submit {
+  background-color: #4f46e5;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-modal-submit:hover {
+  background-color: #4338ca;
+}
+
+.apt-status-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background-color: #f8fafc;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  margin-top: 8px;
+  font-size: 13px;
+  color: #334155;
+}
+
+.calendar-days span.in-range {
+  background-color: #eff6ff !important;
+  color: #2563eb !important;
+  border-radius: 0 !important;
+}
+
+.calendar-days span.range-start {
+  background-color: #312e81 !important;
+  color: white !important;
+  font-weight: 700;
+  border-radius: 8px 0 0 8px !important;
+}
+
+.calendar-days span.range-end {
+  background-color: #312e81 !important;
+  color: white !important;
+  font-weight: 700;
+  border-radius: 0 8px 8px 0 !important;
+}
+
+.calendar-days span.range-start.range-end {
+  border-radius: 8px !important;
 }

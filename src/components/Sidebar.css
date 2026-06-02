@@ -1,39 +1,24 @@
 .sidebar {
   width: 280px;
-  background-color: #141233; /* Deep navy-violet background */
+  background-color: var(--sidebar-bg); /* Deep navy-violet background */
   color: white;
   display: flex;
   flex-direction: column;
   height: 100vh;
-  padding: 28px 0;
+  padding: 24px 0 0 0;
   box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
 }
 
 .sidebar-header {
   display: flex;
   align-items: center;
-  padding: 0 28px;
-  margin-bottom: 36px;
-}
-
-.logo-box {
-  background: linear-gradient(135deg, #4f46e5 0%, #312e81 100%);
-  color: white;
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 20px;
-  margin-right: 14px;
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+  padding: 0 24px;
+  margin-bottom: 24px;
 }
 
 .logo-text h1 {
-  font-size: 19px;
-  font-weight: 750;
+  font-size: 20px;
+  font-weight: 800;
   color: white;
   margin: 0;
   letter-spacing: -0.5px;
@@ -71,15 +56,15 @@
 
 .sidebar-nav li, .footer-links li {
   display: flex;
-  align-items: flex-start; /* Aligns icon to top-left of wrapped text lines */
-  padding: 14px 20px;
+  align-items: center;
+  padding: 12px 18px;
   color: #9291b5; /* Premium soft inactive color */
   font-weight: 600;
-  font-size: 15px;
+  font-size: 14px;
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  margin: 6px 16px;
-  border-radius: 12px;
+  margin: 4px 16px;
+  border-radius: 8px;
 }
 
 .sidebar-nav li:hover, .footer-links li:hover {
@@ -88,14 +73,13 @@
 }
 
 .sidebar-nav li.active {
-  background-color: #2b2958; /* Rich purple-navy active background */
+  background-color: var(--sidebar-active-bg);
   color: white;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .sidebar-nav li svg, .footer-links li svg {
-  margin-right: 16px;
-  margin-top: 2px; /* Micro alignment adjust */
+  margin-right: 14px;
   color: inherit;
   flex-shrink: 0;
 }
@@ -103,19 +87,5 @@
 .sidebar-footer {
   padding: 0;
   margin-top: auto;
-}
-
-.support-divider {
-  padding: 0 32px;
-  margin: 28px 0 12px;
-  font-size: 11px;
-  text-transform: uppercase;
-  color: #636280; /* Soft support section divider */
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-
-.footer-links {
-  margin: 0;
 }
 

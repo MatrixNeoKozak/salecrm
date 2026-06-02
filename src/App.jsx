@@ -24,19 +24,16 @@ function App() {
     <div className="app-container">
       <Sidebar activePage={activePage} setActivePage={setActivePage} />
       <div className="main-content">
-        <Header />
+        <Header activePage={activePage} />
         <div className="dashboard-scroll">
           {activePage === 'dashboard' && <Dashboard setActivePage={setActivePage} />}
           {activePage === 'leads' && <LeadsManagement />}
+          {activePage === 'calling' && <LeadsManagement />}
           {activePage === 'appointments' && <AppointmentsVisits />}
-          {activePage === 'measurements' && <SiteMeasurements />}
-          {activePage === 'design' && <DesignCoordination />}
           {activePage === 'quotations' && <Quotations />}
-          {activePage === 'negotiation' && <NegotiationCenter />}
-          {activePage === 'orders' && <OrdersConfirmations />}
+          {activePage === 'projects' && <ProjectHandover />}
           {activePage === 'payments' && <Payments />}
           {activePage === 'handover' && <ProjectHandover />}
-          {activePage === 'team' && <TeamCollaboration />}
           {activePage === 'analytics' && <ReportsAnalytics />}
           {activePage === 'notifications' && <NotificationsPage />}
           {activePage === 'settings' && <SettingsPage />}

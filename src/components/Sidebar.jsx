@@ -3,14 +3,10 @@ import {
   LayoutDashboard, 
   Users, 
   CalendarCheck, 
-  Ruler, 
-  PenTool, 
+  UserCheck, 
   FileText, 
-  Briefcase, 
-  ClipboardCheck, 
-  CreditCard, 
-  Key, 
-  MessageSquare, 
+  FolderGit, 
+  Wallet,
   BarChart2, 
   Settings, 
   Bell
@@ -21,10 +17,9 @@ const Sidebar = ({ activePage = 'dashboard', setActivePage = () => {} }) => {
   return (
     <aside className="sidebar">
       <div className="sidebar-header">
-        <div className="logo-box">SP</div>
         <div className="logo-text">
-          <h1>StudioPro CRM</h1>
-          <span>Enterprise Edition</span>
+          <h1>SalesCRM</h1>
+          <span>Construction Workflow</span>
         </div>
       </div>
 
@@ -42,28 +37,14 @@ const Sidebar = ({ activePage = 'dashboard', setActivePage = () => {} }) => {
             onClick={() => setActivePage('leads')}
           >
             <Users size={20} />
-            <span>Leads Management</span>
+            <span>Lead Management</span>
           </li>
           <li
             className={activePage === 'appointments' ? 'active' : ''} 
             onClick={() => setActivePage('appointments')}
           >
             <CalendarCheck size={20} />
-            <span>Appointments & Visits</span>
-          </li>
-          <li
-            className={activePage === 'measurements' ? 'active' : ''} 
-            onClick={() => setActivePage('measurements')}
-          >
-            <Ruler size={20} />
-            <span>Site Measurement</span>
-          </li>
-          <li
-            className={activePage === 'design' ? 'active' : ''} 
-            onClick={() => setActivePage('design')}
-          >
-            <PenTool size={20} />
-            <span>Design Coordination</span>
+            <span>Appointments</span>
           </li>
           <li
             className={activePage === 'quotations' ? 'active' : ''} 
@@ -73,54 +54,30 @@ const Sidebar = ({ activePage = 'dashboard', setActivePage = () => {} }) => {
             <span>Quotations</span>
           </li>
           <li
-            className={activePage === 'negotiation' ? 'active' : ''} 
-            onClick={() => setActivePage('negotiation')}
+            className={activePage === 'projects' ? 'active' : ''} 
+            onClick={() => setActivePage('projects')}
           >
-            <Briefcase size={20} />
-            <span>Negotiation Center</span>
-          </li>
-          <li
-            className={activePage === 'orders' ? 'active' : ''} 
-            onClick={() => setActivePage('orders')}
-          >
-            <ClipboardCheck size={20} />
-            <span>Orders & Confirmations</span>
+            <FolderGit size={20} />
+            <span>Project Filing</span>
           </li>
           <li
             className={activePage === 'payments' ? 'active' : ''} 
             onClick={() => setActivePage('payments')}
           >
-            <CreditCard size={20} />
-            <span>Payments</span>
-          </li>
-          <li
-            className={activePage === 'handover' ? 'active' : ''} 
-            onClick={() => setActivePage('handover')}
-          >
-            <Key size={20} />
-            <span>Project Handover</span>
-          </li>
-          <li
-            className={activePage === 'team' ? 'active' : ''} 
-            onClick={() => setActivePage('team')}
-          >
-            <MessageSquare size={20} />
-            <span>Team Collaboration</span>
+            <Wallet size={20} />
+            <span>Payment Collection</span>
           </li>
           <li
             className={activePage === 'analytics' ? 'active' : ''} 
             onClick={() => setActivePage('analytics')}
           >
             <BarChart2 size={20} />
-            <span>Reports & Analytics</span>
+            <span>Reports</span>
           </li>
         </ul>
       </nav>
 
       <div className="sidebar-footer">
-        <div className="support-divider">
-          Support
-        </div>
         <ul className="footer-links">
           <li
             className={activePage === 'notifications' ? 'active' : ''} 
