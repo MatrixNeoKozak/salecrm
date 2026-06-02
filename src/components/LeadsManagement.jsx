@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { 
   Users, Sparkles, Flame, Thermometer, Snowflake, Calendar, 
   FileText, Edit3, CheckCircle, Trash2, Search, Filter, Plus, 
-  ChevronDown, ChevronRight, X, CalendarCheck
+  ChevronDown, ChevronRight, X, CalendarCheck, Clock, Phone, Send
 } from 'lucide-react';
 import './LeadsManagement.css';
 import DateRangePicker from './DateRangePicker';
@@ -12,7 +12,7 @@ const LeadsManagement = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [dateFrom, setDateFrom] = useState('03/05/2026');
   const [dateTo, setDateTo] = useState('02/06/2026');
-  const [expandedLeads, setExpandedLeads] = useState({});
+  const [selectedLeadForHistory, setSelectedLeadForHistory] = useState(null);
   const [serviceFilter, setServiceFilter] = useState('All');
   const [sourceFilter, setSourceFilter] = useState('All');
   const [statusFilter, setStatusFilter] = useState('All');
@@ -87,11 +87,51 @@ const LeadsManagement = () => {
     }
   ]);
 
-  const toggleExpand = (id) => {
-    setExpandedLeads(prev => ({
-      ...prev,
-      [id]: !prev[id]
-    }));
+  const getTimelineIconAndColor = (eventText) => {
+    const text = eventText.toLowerCase();
+    if (text.includes('created') || text.includes('website')) {
+      return {
+        icon: <Send size={14} />,
+        bgColor: '#eff6ff',
+        iconColor: '#1d4ed8',
+        category: 'Inbound Lead'
+      };
+    } else if (text.includes('status')) {
+      return {
+        icon: <Flame size={14} />,
+        bgColor: '#fff5f5',
+        iconColor: '#e53e3e',
+        category: 'Status Update'
+      };
+    } else if (text.includes('assign')) {
+      return {
+        icon: <User size={14} />,
+        bgColor: '#f5f3ff',
+        iconColor: '#6d28d9',
+        category: 'Assignment'
+      };
+    } else if (text.includes('phone') || text.includes('call')) {
+      return {
+        icon: <Phone size={14} />,
+        bgColor: '#f0fdf4',
+        iconColor: '#15803d',
+        category: 'Phone Call'
+      };
+    } else if (text.includes('quotation')) {
+      return {
+        icon: <FileText size={14} />,
+        bgColor: '#fffbeb',
+        iconColor: '#d97706',
+        category: 'Quotation'
+      };
+    } else {
+      return {
+        icon: <Edit3 size={14} />,
+        bgColor: '#f1f5f9',
+        iconColor: '#475569',
+        category: 'Update'
+      };
+    }
   };
 
   const handleUpdateLeadField = (id, field, value) => {
@@ -429,7 +469,7 @@ const LeadsManagement = () => {
         <table className="leads-mock-table">
           <thead>
             <tr>
-              <th style={{ width: '40px' }}></th>
+              <th style={{ width: '60px' }}>History</th>
               <th>Date</th>
               <th>Lead ID</th>
               <th>Customer Name</th>
@@ -495,16 +535,28 @@ const LeadsManagement = () => {
           </thead>
           <tbody>
             {filteredLeads.map(lead => {
-              const isExpanded = !!expandedLeads[lead.id];
               return (
                 <React.Fragment key={lead.id}>
-                  <tr className={isExpanded ? 'row-expanded-header' : ''}>
+                  <tr className={selectedLeadForHistory?.id === lead.id ? 'row-expanded-header' : ''}>
                     <td>
                       <button 
-                        className="row-expand-btn" 
-                        onClick={() => toggleExpand(lead.id)}
+                        className={`row-history-btn ${selectedLeadForHistory?.id === lead.id ? 'active' : ''}`} 
+                        onClick={() => setSelectedLeadForHistory(lead)}
+                        title="View Timeline"
+                        style={{
+                          background: 'none',
+                          border: 'none',
+                          color: '#6366f1',
+                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          padding: '6px',
+                          borderRadius: '6px',
+                          transition: 'all 0.2s'
+                        }}
                       >
-                        {isExpanded ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
+                        <Clock size={16} />
                       </button>
                     </td>
                     <td className="date-cell">{lead.date}</td>
@@ -583,24 +635,6 @@ const LeadsManagement = () => {
                       </div>
                     </td>
                   </tr>
-                  
-                  {isExpanded && (
-                    <tr className="expanded-row-details">
-                      <td colSpan={10}>
-                        <div className="expanded-details-content">
-                          <h4>Lead Change History & Notes</h4>
-                          <ul className="history-list">
-                            {(lead.history || []).map((h, i) => (
-                              <li key={i}>
-                                <span className="history-time">{h.date}</span>
-                                <span className="history-event">{h.event}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      </td>
-                    </tr>
-                  )}
                 </React.Fragment>
               );
             })}
@@ -796,8 +830,80 @@ const LeadsManagement = () => {
               </div>
             </form>
           </div>
-        </div>
-      )}
+      {/* Right side history/timeline drawer */}
+      <div className={`history-drawer ${selectedLeadForHistory ? 'open' : ''}`}>
+        {selectedLeadForHistory && (
+          <div className="drawer-inner">
+            <div className="drawer-header">
+              <div className="drawer-title-area">
+                <h3>Timeline</h3>
+                <span className="drawer-lead-info">
+                  {selectedLeadForHistory.leadId} — {selectedLeadForHistory.name}
+                </span>
+              </div>
+              <button className="drawer-close-btn" onClick={() => setSelectedLeadForHistory(null)}>
+                <X size={20} />
+              </button>
+            </div>
+            
+            <div className="drawer-body">
+              <div className="timeline-meta">
+                <span className="timeline-date-header">OCTOBER 2026</span>
+                <span className="timeline-activity-count">
+                  {selectedLeadForHistory.history?.length || 0} activities
+                </span>
+              </div>
+              
+              <div className="timeline-vertical-flow">
+                {(selectedLeadForHistory.history || []).slice().reverse().map((h, index) => {
+                  const timeStr = h.date.split(' - ')[1] || '09:00 AM';
+                  const iconInfo = getTimelineIconAndColor(h.event);
+                  
+                  return (
+                    <div className="timeline-event-card" key={index}>
+                      <div className="timeline-left-column">
+                        <span className="timeline-time">{timeStr}</span>
+                        <div className="timeline-icon-line-wrapper">
+                          <div 
+                            className="timeline-icon-badge" 
+                            style={{ backgroundColor: iconInfo.bgColor, color: iconInfo.iconColor }}
+                          >
+                            {iconInfo.icon}
+                          </div>
+                          {index < selectedLeadForHistory.history.length - 1 && (
+                            <div className="timeline-vertical-line"></div>
+                          )}
+                        </div>
+                      </div>
+                      
+                      <div className="timeline-right-column">
+                        <div className="timeline-event-header">
+                          <span className="timeline-event-user">
+                            {selectedLeadForHistory.assignTo || 'System Coordinator'}
+                          </span>
+                          <button className="timeline-more-btn">
+                            <span style={{ fontSize: '16px', color: '#94a3b8' }}>⋮</span>
+                          </button>
+                        </div>
+                        <span className="timeline-event-category">
+                          {iconInfo.category}
+                        </span>
+                        <p className="timeline-event-description">
+                          {h.event}
+                        </p>
+                        <div className="timeline-event-author">
+                          <User size={10} style={{ marginRight: '4px' }} />
+                          <span>By {selectedLeadForHistory.assignTo || 'Akash'}</span>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 };
